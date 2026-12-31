@@ -1,12 +1,18 @@
 """Recompute the paper's tables from raw results. Run from the repository root:
    python scripts/verify_results.py"""
 import glob, io, zipfile
+import os
 import numpy as np, pandas as pd
 from scipy.stats import mannwhitneyu
 
+def folder(name):
+    for p in (f'results/{name}', f'{name} Result', name):
+        if os.path.isdir(p): return p
+    raise SystemExit(f'folder for {name} not found: run from the repository root')
+
 def solutions(name):
     out = {}
-    for p in glob.glob(f'results/{name}/solutions_*.zip'):
+    for p in glob.glob(os.path.join(folder(name), 'solutions_*.zip')):
         z = zipfile.ZipFile(p)
         for f in z.namelist():
             if f.endswith('.npz'): out[f[:-4]] = (z, f)
@@ -26,7 +32,7 @@ def key(name, r):
 
 fixed = {'linear_1d': 'linear', 'burgers_1d': 'burgers', 'remedies': 'linear'}
 for name in ['linear_1d','burgers_1d','ablation','two_dim','remedies','verify_refine']:
-    d = pd.read_csv(f'results/{name}/runs.csv'); d['ok'] = d.max_error < 0.01
+    d = pd.read_csv(os.path.join(folder(name), 'runs.csv')); d['ok'] = d.max_error < 0.01
     cols = [c for c in ['problem','method','variant','eps'] if c in d]
     print(f'\n===== {name}: {len(d)} runs')
     print(d.groupby(cols).agg(runs=('ok','size'), successes=('ok','sum'), median_max_error=('max_error','median')).to_string())
