@@ -1,0 +1,7 @@
+strategy,model,auc,auc_sd,ap,brier,cal_slope,oe,ece
+none (unweighted),LR,0.607,0.0106,0.07,0.0392,0.977,1.0,0.0028
+none (unweighted),HGB,0.6098,0.0084,0.0699,0.0392,1.036,1.001,0.0021
+class_weight=balanced,LR,0.6065,0.0111,0.0704,0.238,0.916,0.086,0.4403
+class_weight=balanced,HGB,0.6075,0.011,0.0693,0.2322,1.049,0.087,0.4339
+SMOTE (inside training fold),LR,0.6054,0.0106,0.0702,0.2378,0.893,0.086,0.4396
+SMOTE (inside training fold),HGB,0.5593,0.0101,0.0575,0.1962,0.489,0.097,0.3844
