@@ -23,3 +23,11 @@ Open a notebook in Google Colab, run with QUICK = True, then QUICK = False. Resu
 `scripts/run_remedies.py` writes to `results/remedies` and stops after about five minutes; run it repeatedly from the repository root until all jobs are done.
 
 Library versions used on Colab were not recorded.
+
+## Added in revision R1
+| Folder | Content |
+|---|---|
+| `effort_control Result/` | Control experiment: residual points, random points, no new points (30 runs) |
+| `reproducibility Result/` | Repeatability test (15 runs, run by an AI assistant) |
+
+New scripts: repro.py, remedies_lim.py, cost_and_grid_sensitivity.py, make_figures.py.
